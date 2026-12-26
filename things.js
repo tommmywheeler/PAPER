@@ -102,7 +102,6 @@ export function makeVane() {
   [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([x, z], i) => k.box(x * 1.05, 2.1, z * 1.05, .34, .34, .34, [0xe0463f, 0xffd04a, 0x4fb06a, 0xfff8ea][i])); g.add(k.mesh());
   const s = new Kit(); s.tube(0, 0, 0, .045, .045, 2.1, PICK, 0, 6, 1.571); s.tube(0, 0, 1.2, .3, .01, .55, 0xe0463f, 0, 3, 1.571); s.box(0, .02, -.95, .04, .62, .6, 0xfffaf0); s.box(.01, .02, -.95, .05, .12, .62, 0x3a8fd0); s.ball(0, 0, 0, .12, .12, .12, 0x4fa8e0); const spin = s.mesh(); spin.position.y = 2.95; g.add(spin); g.position.set(22.6, 0, -.95); return { g, spin, w: .4 };
 }
-/* ---------- missiles: rubber bands, darts, and the paper boxes you get them from ---------- */
-export function makeBand() { const k = new Kit(); k.ring(0, 0, 0, .34, .055, 0xff5a4a, 10, 1.571); const m = k.mesh(); m.scale.set(.62, 1, 1.5); return m; }
-export function makeDart(c = 0x53c0f0) { const k = new Kit(); k.tube(0, 0, .1, .07, .07, .8, 0xffd04a, 0, 8, 1.571); k.tube(0, 0, .56, .09, .22, .16, 0xe4574c, 0, 12, 1.571); for (let i = 0; i < 3; i++) k.box(Math.sin(i * 2.09) * .16, Math.cos(i * 2.09) * .16, -.32, .035, .34, .34, c, 0, 0, 0, -i * 2.09); return k.mesh(); }
-export function makeBox() { const k = new Kit(); k.box(0, 0, 0, .95, .95, .95, 0xffb52e, 0); k.box(0, 0, 0, .2, .98, .98, 0xe4574c, 0); k.box(0, 0, 0, .98, .98, .2, 0xe4574c, 0); for (const s of [-1, 1]) k.ball(s * .2, .58, 0, .24, .13, .13, 0xe4574c, 0, 0, 0, s * .5); return k.mesh(); }
+/* ---------- boosts ---------- */
+// two fat arrows that point up: fly through them for a boost
+export function makeBoost() { const k = new Kit(); [[-.42, 0xff8a2e], [.2, 0xffd23f]].forEach(([y, c]) => { for (const s of [-1, 1]) k.box(s * .3, y, 0, .92, .27, .24, c, 10, 0, 0, -s * .72); }); return k.mesh(); }

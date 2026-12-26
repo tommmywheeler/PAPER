@@ -101,9 +101,9 @@ export class Ink {
       float edge(vec2 u,vec2 d,vec4 c){ vec4 p=texture(g,u+d),q=texture(g,u-d); float z=max(abs(p.z+q.z-2.*c.z),abs(p.z-q.z)*.35)/max(max(c.z,max(p.z,q.z)),1e-5), n=length(p.xy-q.xy), i=smoothstep(.006,.03,abs(p.w-q.w));
         return max(smoothstep(.06,.16,z),max(smoothstep(.55,1.1,n)*.85,min(i,1.)*.9)*mix(.2,1.,smoothstep(.13,.6,c.z))); }
       void main(){ vec2 px=1./res, s=vU*res/uPx; vec2 u=vU+(vec2(n2(s*.09),n2(s*.09+40.))-.5)*.8*uPx*px; vec4 c=texture(g,u); vec3 k=texture(a,vU).rgb;
-        float w=max(mix(.6,1.5,smoothstep(.12,1.3,c.z))*uPx*(.75+.5*n2(s*.03)),1.);
+        float w=max(mix(.5,1.08,smoothstep(.12,1.3,c.z))*uPx*(.8+.4*n2(s*.03)),.8);
         float e=max(max(edge(u,vec2(w,0.)*px,c),edge(u,vec2(0.,w)*px,c)),max(edge(u,vec2(w,w)*.7*px,c),edge(u,vec2(w,-w)*.7*px,c)));
-        k=mix(k,vec3(.10,.055,.15),e);
+        k=mix(k,mix(vec3(.10,.055,.15),k*.3,.25),e*.9);
         vec2 v=vU-.5; if(uRush>.01){ vec2 r=v*vec2(res.x/res.y,1.); float an=atan(r.y,r.x)*21., d=length(r), i=floor(an), h=h1(vec2(i,3.)), f=mix(.42,1.35,fract(uTime*(.9+h)+h1(vec2(i,8.)))); float l=step(.45,h)*(1.-smoothstep(.08,.42,abs(fract(an)-.5)))*smoothstep(f-.3,f-.06,d)*(1.-smoothstep(f-.06,f,d))*smoothstep(.45,.75,d); k=mix(k,vec3(1.,.98,.92),l*min(uRush,1.)*.6); }      // zoom lines stream outwards, they never flash
         k+=(h1(floor(s))*.6+n2(s*.45)*.4-.5)*.026; k=mix(k,k*k*(3.-2.*k),.12); k*=1.-dot(v,v)*.22; o=vec4(k,1.); }` });
     const tri = new T.BufferGeometry(); tri.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); this.q = new T.Scene(); const me = new T.Mesh(tri, this.m); me.frustumCulled = false; this.q.add(me); this.cam = new T.Camera();
