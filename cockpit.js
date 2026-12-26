@@ -28,6 +28,6 @@ export function makeCockpit() {
     // compass
     g.fillStyle = '#fffdf6'; g.beginPath(); g.arc(505, 170, 88, 0, 7); g.fill(); circ(g, 505, 170, 88, 6); [['N', Math.PI], ['E', Math.PI / 2], ['S', 0], ['W', -Math.PI / 2]].forEach(([l, a]) => { const q = s.yaw - a; text(g, l, 505 + Math.sin(q) * 62, 184 - Math.cos(q) * 62, 40, l === 'N' ? '#d8433a' : INKC); }); wob(g, [[505, 128], [490, 178], [520, 178], [505, 128]], 6, '#d8433a');
     // boost, coloured in with crayon
-    wob(g, [[820, 80], [990, 80], [990, 260], [820, 260], [820, 80]], 6); const h = s.boost * 165; g.save(); g.beginPath(); g.rect(826, 253 - h, 158, h); g.clip(); const z = []; for (let i = 0; i < 26; i++) z.push([i % 2 ? 990 : 820, 262 - i * 8]); wob(g, z, 9, '#ff8a2e'); g.restore(); text(g, 'ZOOM', 905, 310, 44); g.fillStyle = '#4fb06a'; for (let i = 0; i < 3; i++) circ(g, 600 + i * 74 + 30, 90, 17, 6, ['#4fb06a', '#ff8a2e', '#3a66b0'][(i + Math.floor(s.t * 2)) % 3]); dt.needsUpdate = true;
+    wob(g, [[820, 80], [990, 80], [990, 260], [820, 260], [820, 80]], 6); const h = s.boost * 165; g.save(); g.beginPath(); g.rect(826, 253 - h, 158, h); g.clip(); const z = []; for (let i = 0; i < 26; i++) z.push([i % 2 ? 990 : 820, 262 - i * 8]); wob(g, z, 9, '#ff8a2e'); g.restore(); text(g, 'BOOST', 905, 310, 44); g.fillStyle = '#4fb06a'; for (let i = 0; i < 3; i++) circ(g, 600 + i * 74 + 30, 90, 17, 6, ['#4fb06a', '#ff8a2e', '#3a66b0'][(i + Math.floor(s.t * 2)) % 3]); dt.needsUpdate = true;
   } };
 }

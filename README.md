@@ -7,6 +7,8 @@ Plain files and no build step. To play it on your own computer, run `python3 -m 
 | File | What it does |
 | --- | --- |
 | `index.html` | The page, menus and on-screen text |
+| `ui.css` | How every menu and the race screen look, with the Gochi Hand font inside |
+| `paper.js` | The hand-drawn outlines, crayon colouring and logo |
 | `main.js` | Flying, racing, boosts, camera and controls |
 | `course.js` | The rings and the race route |
 | `house.js` | The mansion, its furniture and what you can hit |
