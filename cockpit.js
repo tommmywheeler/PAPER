@@ -1,0 +1,33 @@
+// Inside the plane: folded paper walls, and instruments doodled on in pen.
+import * as T from 'three';
+export function makeCockpit() {
+  const scene = new T.Scene(), rig = new T.Group(); scene.add(rig); const INKC = '#2b2f6e', cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const paper = (c, a) => { const g = c.getContext('2d'); g.fillStyle = '#fff8e6'; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = 'rgba(110,170,225,.55)'; g.lineWidth = 3; for (let y = 30; y < c.height; y += 44) { g.beginPath(); g.moveTo(0, y); g.lineTo(c.width, y); g.stroke(); } if (a) { g.strokeStyle = 'rgba(228,87,76,.7)'; g.beginPath(); g.moveTo(a, 0); g.lineTo(a, c.height); g.stroke(); } return g; };
+  let seed = 1; const j = a => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 - .5) * a; };
+  const wob = (g, pts, w = 5, col = INKC) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; for (let k = 0; k < 2; k++) { g.beginPath(); pts.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x + j(4), y + j(4))); g.stroke(); } };
+  const circ = (g, x, y, r, w, col, from = 0, to = 6.5) => { const p = []; for (let a = from; a <= to; a += .22) p.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); wob(g, p, w, col); };
+  const text = (g, s, x, y, z, col = INKC) => { g.font = `${z}px "Gochi Hand","Comic Sans MS",cursive`; g.textAlign = 'center'; g.fillStyle = col; g.fillText(s, x, y); };
+  const quad = (pts, uv, tex) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts.flat(), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv || [0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); return new T.Mesh(g, new T.MeshBasicMaterial({ map: tex, side: T.DoubleSide, transparent: true })); };
+  // side walls, with doodles
+  for (const s of [-1, 1]) { const c = cv(1024, 512), g = paper(c); g.fillStyle = 'rgba(120,90,160,.20)'; g.fillRect(0, 0, 1024, 512); wob(g, [[0, 14], [1024, 14]], 9); wob(g, [[0, 60], [1024, 60]], 3); for (let x = 60; x < 1000; x += 120) circ(g, x, 37, 8, 4);
+    if (s < 0) { wob(g, [[420, 180], [650, 180], [650, 330], [420, 330], [420, 180]], 6); text(g, 'SNACKS', 535, 270, 62); text(g, 'do not open', 535, 385, 36); } else { circ(g, 470, 250, 74, 6, '#d8433a'); circ(g, 470, 250, 36, 14, '#d8433a'); text(g, 'EJECT ??', 470, 385, 54, '#d8433a'); }
+    const t = new T.CanvasTexture(c); rig.add(quad([[s * .80, -.80, -1], [s * .62, -.95, -.12], [s * 1.12, -.26, -.12], [s * 1.55, -.30, -1]], s < 0 ? [1, 0, 0, 0, 0, 1, 1, 1] : [0, 0, 1, 0, 1, 1, 0, 1], t)); }
+  // the nose, folded to a point ahead of you
+  { const c = cv(256, 256), g = paper(c); wob(g, [[4, 252], [128, 6], [252, 252]], 9); wob(g, [[128, 8], [128, 252]], 5); const t = new T.CanvasTexture(c), G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute([-.62, -.5, -1.05, 0, -.36, -1.05, 0, -.5, -2.6, 0, -.36, -1.05, .62, -.5, -1.05, 0, -.5, -2.6], 3)); G.setAttribute('uv', new T.Float32BufferAttribute([0, 0, .5, 0, .5, 1, .5, 0, 1, 0, .5, 1], 2)); rig.add(new T.Mesh(G, new T.MeshBasicMaterial({ map: t, side: T.DoubleSide }))); }
+  // window struts
+  { const c = cv(64, 512), g = c.getContext('2d'); g.fillStyle = '#fff8e6'; g.fillRect(0, 0, 64, 512); wob(g, [[5, 0], [5, 512]], 7); wob(g, [[59, 0], [59, 512]], 7); const t = new T.CanvasTexture(c); for (const s of [-1, 1]) rig.add(quad([[s * 1.42, -.34, -1], [s * 1.52, -.34, -1], [s * .78, 1.05, -1], [s * .70, 1.05, -1]], null, t)); }
+  const dc = cv(1400, 520), dg = dc.getContext('2d'), dt = new T.CanvasTexture(dc), dash = quad([[-.84, -.80, -.92], [.84, -.80, -.92], [.80, -.31, -1.02], [-.80, -.31, -1.02]], null, dt); dash.renderOrder = 2; rig.add(dash);
+  // control stick, drawn on paper and cut out
+  const sc = cv(256, 512), sg = sc.getContext('2d'); sg.fillStyle = '#fff8e6'; sg.beginPath(); sg.roundRect(104, 130, 48, 380, 10); sg.fill(); sg.fillStyle = '#ffd98a'; sg.beginPath(); sg.roundRect(66, 16, 124, 150, 50); sg.fill(); wob(sg, [[104, 510], [104, 160]], 7); wob(sg, [[152, 510], [152, 160]], 7); wob(sg, [[80, 30], [68, 70], [76, 150], [128, 166], [180, 150], [188, 70], [176, 30], [128, 16], [80, 30]], 8); circ(sg, 128, 62, 22, 9, '#d8433a'); const stick = quad([[-.13, 0, 0], [.13, 0, 0], [.13, .48, 0], [-.13, .48, 0]], null, new T.CanvasTexture(sc)); stick.position.set(0, -.86, -.84); stick.renderOrder = 3; stick.material.depthTest = false; rig.add(stick);
+  let clock = 0;
+  return { scene, rig, update(dt_, s) {
+    stick.rotation.z = -s.ix * .38; stick.scale.y = 1 - s.iy * .10; rig.position.set(-s.ix * .025, -.02 + s.iy * .015 + Math.sin(s.t * 9) * .0025 * (1 + s.boost * 2), 0); rig.rotation.z = Math.sin(s.t * 7) * .002;
+    if ((clock -= dt_) > 0) return; clock = 1 / 14; const g = paper(dc, 70); seed = 1 + Math.floor(s.t * 5) % 5 * 977; wob(g, [[6, 8], [1394, 8]], 10); wob(g, [[6, 26], [1394, 26]], 3);
+    const gauge = (x, r, v, lab, val, red) => { g.fillStyle = '#fffdf6'; g.beginPath(); g.arc(x, 200, r, 0, 7); g.fill(); circ(g, x, 200, r, 6); for (let i = 0; i <= 8; i++) { const a = 2.36 + i / 8 * 4.71; wob(g, [[x + Math.cos(a) * r * .78, 200 + Math.sin(a) * r * .78], [x + Math.cos(a) * r * .92, 200 + Math.sin(a) * r * .92]], 5, i > 6 && red ? '#d8433a' : INKC); } const a = 2.36 + Math.min(1, Math.max(0, v)) * 4.71; text(g, val, x, 200 + r * .74, 46); wob(g, [[x, 200], [x + Math.cos(a) * r * .7, 200 + Math.sin(a) * r * .7]], 9, '#d8433a'); circ(g, x, 200, 7, 9); text(g, lab, x, 200 + r + 52, 44); };
+    gauge(230, 122, s.v / 26, 'SPEED', Math.round(s.v * 3.6), 1); gauge(1170, 122, s.alt / 19, 'HOW HIGH', s.alt.toFixed(0) + 'm');
+    // compass
+    g.fillStyle = '#fffdf6'; g.beginPath(); g.arc(505, 170, 88, 0, 7); g.fill(); circ(g, 505, 170, 88, 6); [['N', Math.PI], ['E', Math.PI / 2], ['S', 0], ['W', -Math.PI / 2]].forEach(([l, a]) => { const q = s.yaw - a; text(g, l, 505 + Math.sin(q) * 62, 184 - Math.cos(q) * 62, 40, l === 'N' ? '#d8433a' : INKC); }); wob(g, [[505, 128], [490, 178], [520, 178], [505, 128]], 6, '#d8433a');
+    // boost, coloured in with crayon
+    wob(g, [[820, 80], [990, 80], [990, 260], [820, 260], [820, 80]], 6); const h = s.boost * 165; g.save(); g.beginPath(); g.rect(826, 253 - h, 158, h); g.clip(); const z = []; for (let i = 0; i < 26; i++) z.push([i % 2 ? 990 : 820, 262 - i * 8]); wob(g, z, 9, '#ff8a2e'); g.restore(); text(g, 'ZOOM', 905, 310, 44); g.fillStyle = '#4fb06a'; for (let i = 0; i < 3; i++) circ(g, 600 + i * 74 + 30, 90, 17, 6, ['#4fb06a', '#ff8a2e', '#3a66b0'][(i + Math.floor(s.t * 2)) % 3]); dt.needsUpdate = true;
+  } };
+}
