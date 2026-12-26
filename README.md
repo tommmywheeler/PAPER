@@ -7,7 +7,7 @@ Plain files and no build step. To play it on your own computer, run `python3 -m 
 | File | What it does |
 | --- | --- |
 | `index.html` | The page, menus and on-screen text |
-| `main.js` | Flying, racing, missiles, camera and controls |
+| `main.js` | Flying, racing, boosts, camera and controls |
 | `course.js` | The rings and the race route |
 | `house.js` | The mansion, its furniture and what you can hit |
 | `things.js` | Planes, tiers, rivals, fans, lights and rings |
