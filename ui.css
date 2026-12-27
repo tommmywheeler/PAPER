@@ -70,6 +70,8 @@ kbd{font:inherit;font-size:17px;display:inline-block;background:#fff;border:2px 
 #folding{place-items:safe center}#folding .page{width:min(100%,460px)}#sheet{display:block;margin:6px auto 12px;width:min(270px,60vw,42vh);cursor:pointer}#foldnote{font-size:21px;margin-top:4px}#crease{font-size:30px;padding:7px 30px}
 
 /* in the race */
+#gold{position:absolute;left:20px;top:12px;display:flex;align-items:center;gap:10px;font-size:76px;line-height:1}#gold .icon{font-size:72px;fill:var(--sun);stroke:var(--ink);stroke-width:1.7;-webkit-text-stroke:0}#gold.pop .icon{animation:pop .45s ease-out}@keyframes pop{40%{transform:scale(1.4) rotate(18deg)}}
+#easy .icon{fill:var(--sun)}
 #hud{position:fixed;inset:0;pointer-events:none}.say{color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
 #stats{position:absolute;left:22px;top:14px;line-height:1}#place{font-size:clamp(54px,7vw,78px);line-height:.86}#lap{font-size:27px;margin-top:7px;-webkit-text-stroke-width:4.5px}
 #time{position:absolute;right:86px;top:21px;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}

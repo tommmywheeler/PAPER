@@ -103,5 +103,7 @@ export function makeVane() {
   const s = new Kit(); s.tube(0, 0, 0, .045, .045, 2.1, PICK, 0, 6, 1.571); s.tube(0, 0, 1.2, .3, .01, .55, 0xe0463f, 0, 3, 1.571); s.box(0, .02, -.95, .04, .62, .6, 0xfffaf0); s.box(.01, .02, -.95, .05, .12, .62, 0x3a8fd0); s.ball(0, 0, 0, .12, .12, .12, 0x4fa8e0); const spin = s.mesh(); spin.position.y = 2.95; g.add(spin); g.position.set(22.6, 0, -.95); return { g, spin, w: .4 };
 }
 /* ---------- boosts ---------- */
+// a fat gold star for Little pilot
+export function makeStar() { const k = new Kit(); k.one = .37; k.ball(0, 0, 0, .3, .3, .2, 0xffd23f, 10); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; k.tube(Math.sin(a) * .42, Math.cos(a) * .42, 0, .25, .03, .5, 0xffd23f, 10, 8, 0, 0, -a); } const m = k.mesh(); m.scale.z = .7; return m; }
 // two fat arrows that point up: fly through them for a boost
 export function makeBoost() { const k = new Kit(); [[-.42, 0xff8a2e], [.2, 0xffd23f]].forEach(([y, c]) => { for (const s of [-1, 1]) k.box(s * .3, y, 0, .92, .27, .24, c, 10, 0, 0, -s * .72); }); return k.mesh(); }
